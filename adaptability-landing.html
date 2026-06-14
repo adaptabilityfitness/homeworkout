@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AdaptAbility Fitness – Free Workout Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #6B2FA0;
+    --purple-light: #8B44C8;
+    --yellow: #F5C518;
+    --green: #4CAF50;
+    --orange: #F57C00;
+    --white: #FFFFFF;
+    --off-white: #F9F6FF;
+    --text-dark: #1A1A2E;
+    --text-mid: #444466;
+  }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(145deg, var(--purple) 0%, #4A1575 60%, #2D0A4E 100%);
+    color: var(--white);
+    padding: 48px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    background: var(--yellow);
+    opacity: 0.12;
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 200px; height: 200px;
+    background: var(--orange);
+    opacity: 0.10;
+    border-radius: 50%;
+  }
+
+  .logo-lockup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .logo-circle {
+    width: 54px; height: 54px;
+    background: var(--yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--purple);
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.3px;
+    color: var(--white);
+  }
+
+  .logo-text span { color: var(--yellow); }
+
+  .badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--purple);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(28px, 7vw, 48px);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 .accent { color: var(--yellow); }
+
+  .hero p {
+    font-size: clamp(15px, 3.5vw, 18px);
+    line-height: 1.6;
+    opacity: 0.9;
+    max-width: 520px;
+    margin: 0 auto 32px;
+  }
+
+  /* ── WHAT'S INSIDE ── */
+  .inside-strip {
+    background: var(--yellow);
+    padding: 18px 24px;
+    text-align: center;
+  }
+
+  .inside-strip p {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--purple);
+    letter-spacing: 0.3px;
+  }
+
+  .inside-items {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin-top: 10px;
+  }
+
+  .inside-item {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .inside-item::before {
+    content: '✓';
+    background: var(--purple);
+    color: var(--white);
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ── FORM CARD ── */
+  .form-section {
+    padding: 40px 20px 60px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .form-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 36px 28px;
+    box-shadow: 0 8px 40px rgba(107, 47, 160, 0.12);
+    border-top: 5px solid var(--purple);
+  }
+
+  .form-card h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  .form-card .sub {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-mid);
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  .field {
+    margin-bottom: 18px;
+  }
+
+  .field label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-mid);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .field input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #E0D8F0;
+    border-radius: 10px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text-dark);
+    transition: border-color 0.2s;
+    outline: none;
+    background: var(--off-white);
+  }
+
+  .field input:focus {
+    border-color: var(--purple);
+    background: var(--white);
+  }
+
+  .field input::placeholder { color: #ADA8C0; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--purple);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    padding: 17px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s, transform 0.1s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .submit-btn:hover { background: var(--purple-light); transform: translateY(-1px); }
+  .submit-btn:active { transform: translateY(0); }
+
+  .submit-btn .arrow {
+    margin-left: 8px;
+    display: inline-block;
+    transition: transform 0.2s;
+  }
+
+  .submit-btn:hover .arrow { transform: translateX(4px); }
+
+  .fine-print {
+    text-align: center;
+    font-size: 12px;
+    color: #9990BB;
+    margin-top: 14px;
+    line-height: 1.5;
+  }
+
+  /* ── SUCCESS STATE ── */
+  .success-card {
+    display: none;
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .success-icon {
+    width: 72px; height: 72px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 32px;
+  }
+
+  .success-card h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+
+  .success-card p {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .download-btn {
+    display: inline-block;
+    background: var(--green);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 15px 32px;
+    border-radius: 12px;
+    text-decoration: none;
+    margin-bottom: 16px;
+    transition: opacity 0.2s;
+  }
+
+  .download-btn:hover { opacity: 0.88; }
+
+  /* ── TRUST FOOTER ── */
+  .trust-bar {
+    background: var(--purple);
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .trust-bar p {
+    color: rgba(255,255,255,0.75);
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .trust-bar a {
+    color: var(--yellow);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  /* ── LOADING STATE ── */
+  .spinner {
+    display: none;
+    width: 22px; height: 22px;
+    border: 3px solid rgba(255,255,255,0.4);
+    border-top-color: var(--white);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin: 0 auto;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .btn-text { display: inline; }
+
+  @media (max-width: 420px) {
+    .form-card { padding: 28px 20px; }
+    .hero { padding: 36px 20px 44px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="logo-lockup">
+    <div class="logo-circle">AF</div>
+    <div class="logo-text">Adapt<span>Ability</span> Fitness</div>
+  </div>
+  <div class="badge">Free Download</div>
+  <h1>Your 5-Day<br/><span class="accent">At-Home Workout</span><br/>Guide is Ready</h1>
+  <p>Designed for individuals with special needs. Simple exercises, clear instructions, zero equipment needed.</p>
+</section>
+
+<!-- WHAT'S INSIDE STRIP -->
+<div class="inside-strip">
+  <p>WHAT'S INSIDE THE GUIDE</p>
+  <div class="inside-items">
+    <span class="inside-item">5 Full Workout Days</span>
+    <span class="inside-item">Adaptive Modifications</span>
+    <span class="inside-item">No Equipment Needed</span>
+    <span class="inside-item">Caregiver Tips Included</span>
+  </div>
+</div>
+
+<!-- FORM -->
+<section class="form-section">
+  <div class="form-card">
+
+    <!-- FORM STATE -->
+    <div id="form-state">
+      <h2>Get Your Free Guide</h2>
+      <p class="sub">Enter your info below and we'll email it to you instantly — plus you'll be first to hear about upcoming programs near you.</p>
+
+      <div class="field">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="First and last name" autocomplete="name" />
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="you@email.com" autocomplete="email" />
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="(856) 000-0000" autocomplete="tel" />
+      </div>
+
+      <button class="submit-btn" onclick="handleSubmit()">
+        <span class="btn-text">Send Me the Free Guide <span class="arrow">→</span></span>
+        <span class="spinner" id="spinner"></span>
+      </button>
+
+      <p class="fine-print">No spam, ever. Your info stays private and is only used to send your guide and relevant program updates from AdaptAbility Fitness.</p>
+    </div>
+
+    <!-- SUCCESS STATE -->
+    <div class="success-card" id="success-state">
+      <div class="success-icon">✓</div>
+      <h2>You're all set!</h2>
+      <p>Check your inbox — your 5-Day Workout Guide is on its way to you now. While you wait, you can download it directly below.</p>
+      <a class="download-btn" href="#" id="download-link">⬇ Download Guide Now</a>
+      <p class="fine-print">Have questions? Call or text Nick directly:<br/><strong>856-209-5292</strong></p>
+    </div>
+
+  </div>
+</section>
+
+<!-- TRUST FOOTER -->
+<div class="trust-bar">
+  <p>Questions? We're happy to help.</p>
+  <a href="tel:8562095292">📞 856-209-5292</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="mailto:adaptability.fitness@outlook.com">✉ adaptability.fitness@outlook.com</a>
+</div>
+
+<script>
+  function handleSubmit() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+
+    if (!name || !email) {
+      alert('Please enter your name and email to get the guide.');
+      return;
+    }
+
+    if (!email.includes('@') || !email.includes('.')) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+
+    // Show loading state
+    document.querySelector('.btn-text').style.display = 'none';
+    document.getElementById('spinner').style.display = 'block';
+
+    // Simulate form submission (replace this with your actual endpoint, e.g. Formspree)
+    setTimeout(() => {
+      // In production: POST to Formspree, Mailchimp, etc.
+      // fetch('https://formspree.io/f/YOUR_ID', { method:'POST', body: JSON.stringify({name,email,phone}), headers:{'Content-Type':'application/json'} })
+
+      document.getElementById('form-state').style.display = 'none';
+      document.getElementById('success-state').style.display = 'block';
+
+      // Set your actual PDF link here
+      document.getElementById('download-link').href = '#';
+    }, 1200);
+  }
+
+  // Phone number auto-format
+  document.getElementById('phone').addEventListener('input', function(e) {
+    let val = e.target.value.replace(/\D/g, '').substring(0,10);
+    if (val.length >= 6) val = '(' + val.substring(0,3) + ') ' + val.substring(3,6) + '-' + val.substring(6);
+    else if (val.length >= 3) val = '(' + val.substring(0,3) + ') ' + val.substring(3);
+    e.target.value = val;
+  });
+
+  // Allow Enter key to submit
+  document.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') handleSubmit();
+  });
+</script>
+
+</body>
+</html>
